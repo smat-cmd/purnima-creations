@@ -229,7 +229,18 @@
   form.addEventListener("input", syncForm);
   wa.addEventListener("click", e => {
     if (blocked(false)) { e.preventDefault(); return; }
-    syncForm(); note.textContent = `WhatsApp opens with your enquiry written out. Press send there. If it doesn't open, message ${PHONE}.`;
+    syncForm();
+    const sent = list;
+    // Wait a moment so the link opens with the full list before the list is emptied.
+    setTimeout(() => {
+      list = []; listChanged();
+      note.innerHTML = `WhatsApp opens with your enquiry written out. Press send there.${sent.length ? ` Your list here is now empty. <button type="button" class="restore">WhatsApp didn't open? Bring my list back</button>` : ` If it doesn't open, message ${PHONE}.`}`;
+      const back = $(".restore", note);
+      if (back) back.addEventListener("click", () => {
+        list = sent.concat(list.filter(x => !sent.some(y => y.code === x.code)));
+        listChanged(); note.textContent = `Your list is back. You can also message ${PHONE} directly.`;
+      });
+    }, 400);
   });
   form.addEventListener("submit", async e => {
     e.preventDefault();
