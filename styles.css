@@ -415,7 +415,7 @@ p { margin: 0 0 1em; }
 .ws-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
 .ws-photos figure:first-child img { flex: 1; min-height: 0; aspect-ratio: auto; }
 .ws-photos figcaption { font-size: .78rem; color: var(--ink-soft); margin-top: .35rem; line-height: 1.35; }
-.ws-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 1.2rem; margin-top: clamp(2rem, 4vw, 3.2rem); }
+.ws-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: clamp(2rem, 4vw, 3.2rem); }
 .ws-card { background: #fff; border-radius: var(--radius); padding: 1.5rem; }
 .ws-card h3 { font-size: 1.5rem; margin-bottom: .8rem; }
 .ws-card p { font-size: .94rem; color: var(--ink-soft); margin: 0 0 .7rem; }
