@@ -165,7 +165,7 @@ const PRODUCTS = [
 
   /* ---------- Trays ---------- */
   { code: "PC-TR01", img: 16, cat: "trays", art: "rajasthani", name: "Neela Phool Tray",
-    desc: "A sky-blue tray with a field of white and red flowers over a deep-red band of vines, inspired by Rajasthani painted furniture." },
+    desc: "A sky-blue tray with a field of white and red flowers over a deep-red drawer trailing with vines, inspired by Rajasthani painted furniture. Serve on top, and tuck your essentials into the three-section drawer." },
   { code: "PC-TR02", img: 184, cat: "trays", art: "tile", name: "Phool Jaal Nesting Trays",
     desc: "Three trays in an overlapping flower lattice of lime and saffron, edged in teal and magenta." },
   { code: "PC-TR03", img: 342, cat: "trays", art: "tile", name: "Rangeela Drawer Tray",
@@ -194,6 +194,8 @@ const PRODUCTS = [
     desc: "Three yellow trays, each cradling a mandala in red, navy and gold." },
   { code: "PC-TR15", img: 188, cat: "trays", art: "contemporary", name: "Basant Tray",
     desc: "White blossoms on bare branches against warm mustard, in a cobalt frame painted with leaves." },
+  { code: "PC-TR16", img: 400, cat: "trays", art: "pichwai", name: "Gau Kamal Drawer Tray",
+    desc: "Three gentle white cows stand among lotus blooms on deep red, inspired by Pichwai paintings. A sky-blue drawer with three sections slides out below, so you can serve on top and store underneath." },
 
   /* ---------- Thalis & plates ---------- */
   { code: "PC-TH01", img: 368, cat: "thalis", art: "dot", name: "Laal Aarti Thali",
@@ -225,9 +227,9 @@ const PRODUCTS = [
   { code: "PC-OR02", img: 12, cat: "organisers", art: "rajasthani", name: "Jharokha Drawer Shelf",
     desc: "Three drawers with jewel-like knobs under a scalloped, star-sprinkled blue back. Display it on a dresser or desk." },
   { code: "PC-OR03", img: 14, cat: "organisers", art: "rajasthani", name: "Desk Darbar Organiser",
-    desc: "Pen stand, letter rack and card holder in one, in vermilion and saffron with black-and-white vine work." },
+    desc: "Pen stand, letter rack and card holder in one, in vermilion and saffron with flowering vine work. Four roomy sections hold pens, remote controls or craft supplies." },
   { code: "PC-OR04", img: 11, cat: "organisers", art: "rajasthani", name: "Gulabi Corner Drawers",
-    desc: "Baby-pink chests with lace-like crests and tiny painted blossoms. Pair them, or stand them corner to corner." },
+    desc: "Baby-pink chests with lace-like crests and tiny painted blossoms. Two drawers keep jewellery, keys, make-up or bedside essentials tidy. Pair them, or stand them corner to corner." },
   { code: "PC-OR05", img: 41, cat: "organisers", art: "pichwai", name: "Kamal Drawers Pair",
     desc: "Pink lotuses on white, and lotus buds on lime: two little chests inspired by Pichwai lotus ponds." },
   { code: "PC-OR06", img: 42, cat: "organisers", art: "rajasthani", name: "Hariyali Drawers",
