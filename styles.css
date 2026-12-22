@@ -92,7 +92,7 @@ p { margin: 0 0 1em; }
   mask-image: linear-gradient(90deg, transparent 40%, #000 100%);
 }
 .hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.hero h1 { font-size: clamp(3rem, 7vw, 5.6rem); margin-bottom: 1.4rem; }
+.hero h1 { font-size: clamp(2.6rem, 5.6vw, 4.6rem); text-wrap: balance; margin-bottom: 1.4rem; }
 .hero h1 em { color: var(--gulabi); font-style: italic; }
 .lede { font-size: 1.12rem; color: var(--ink-soft); max-width: 34em; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 2.6rem; }
@@ -255,7 +255,7 @@ p { margin: 0 0 1em; }
 .footer-inner { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
 .footer-brand { font-family: var(--serif); font-size: 1.6rem; color: #fff; margin: 0 0 .2rem; }
 .site-footer p { margin: 0; }
-.site-footer nav { display: flex; gap: 1.4rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; }
 .site-footer nav a { text-decoration: none; }
 .site-footer nav a:hover { color: #fff; }
 .copy { grid-column: 1 / -1; border-top: 1px solid rgba(255,255,255,.12); padding-top: 1.4rem; font-size: .8rem; }
@@ -286,8 +286,8 @@ p { margin: 0 0 1em; }
   .cat-grid, .art-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
-  .nav { position: fixed; inset: 76px 0 auto 0; background: var(--ivory); flex-direction: column; align-items: flex-start; padding: 1.4rem 20px 2rem; gap: 1.1rem; border-bottom: 1px solid var(--line); transform: translateY(-120%); transition: transform .3s; z-index: -1; }
-  .nav.open { transform: none; }
+  .nav { position: fixed; inset: 76px 0 auto 0; background: var(--ivory); flex-direction: column; align-items: flex-start; padding: 1.4rem 20px 2rem; gap: 1.1rem; border-bottom: 1px solid var(--line); transform: translateY(-120%); visibility: hidden; transition: transform .3s, visibility .3s; z-index: -1; }
+  .nav.open { transform: none; visibility: visible; }
   .nav-toggle { display: block; }
   .nav-toggle[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
