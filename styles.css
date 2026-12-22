@@ -71,9 +71,9 @@ p { margin: 0 0 1em; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
-.brand-mark { width: 40px; height: 40px; color: var(--gulabi); }
+.brand-mark { width: auto; height: 50px; flex: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
-.brand-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; }
+.brand-name { font-family: "Rozha One", var(--serif); font-size: 1.42rem; font-weight: 400; }
 .brand-sub { font-size: .66rem; letter-spacing: .28em; text-transform: uppercase; color: var(--ink-soft); margin-top: .3rem; }
 .nav { display: flex; align-items: center; gap: 1.7rem; }
 .nav a:not(.btn) { text-decoration: none; font-size: .95rem; font-weight: 500; position: relative; }
@@ -253,7 +253,7 @@ p { margin: 0 0 1em; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: #cdbfb5; padding: 3rem 0 2rem; font-size: .9rem; }
 .footer-inner { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
-.footer-brand { font-family: var(--serif); font-size: 1.6rem; color: #fff; margin: 0 0 .2rem; }
+.footer-brand { font-family: "Rozha One", var(--serif); font-size: 1.5rem; color: #fff; margin: 0 0 .2rem; }
 .site-footer p { margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; }
 .site-footer nav a { text-decoration: none; }
