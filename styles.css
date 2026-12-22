@@ -442,3 +442,4 @@ p { margin: 0 0 1em; }
 .about-link { color: var(--gulabi); font-weight: 600; white-space: nowrap; }
 .about-copy > .eyebrow, .contact-copy > .eyebrow { font-size: .78rem; color: var(--gulabi); }
 .restore { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--gulabi); text-decoration: underline; cursor: pointer; text-align: left; }
+.footer-brand a { color: inherit; text-decoration: none; }

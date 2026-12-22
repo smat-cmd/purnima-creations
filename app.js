@@ -278,7 +278,9 @@
     const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", String(open));
   });
-  nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
+  const closeNav = () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); };
+  nav.addEventListener("click", e => { if (e.target.closest("a")) closeNav(); });
+  $(".brand").addEventListener("click", closeNav);
 
   renderProducts(); renderList(); syncForm();
 })();
