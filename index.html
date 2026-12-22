@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Rozha+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261222">
 </head>
 <body>
 
@@ -30,9 +30,10 @@
       <a href="#shop">Shop</a>
       <a href="#art-forms">Inspirations</a>
       <a href="#about">About Neha</a>
+      <a href="#workshops">Workshops</a>
       <a href="#gifting">Gifting &amp; Custom</a>
-      <a href="#contact" class="btn btn-small">Enquire</a>
     </nav>
+    <a href="#contact" class="btn btn-small list-btn" id="list-btn"><span class="list-label">Enquiry list</span><span class="list-label-s">List</span><b id="list-count" hidden></b></a>
     <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -152,6 +153,46 @@
     </div>
   </section>
 
+  <!-- WORKSHOPS -->
+  <section class="section workshops" id="workshops">
+    <div class="wrap">
+      <div class="ws-top">
+        <div class="ws-copy">
+          <p class="eyebrow">Workshops</p>
+          <h2>Learn it from <em>Neha herself</em></h2>
+          <p>Neha has led more than 1,400 art and craft workshops over the last 15 years. She takes India's tribal, folk and traditional art forms and breaks them into simple steps that anyone can follow.</p>
+          <p>“Whether you're 14 or 84, whether you think you're ‘not creative’ or you're already artistically inclined”, there's a place at the table for you.</p>
+          <ul class="ws-creds">
+            <li><strong>1,400+</strong>workshops in 15 years</li>
+            <li><strong>Master Trainer</strong>HCSSC (NSDC)</li>
+            <li><strong>Certified</strong>Fevicryl art &amp; craft trainer</li>
+          </ul>
+          <a href="#contact" class="btn" data-wa="Hello Neha, I'd like to organise a workshop. Place: , number of people: , activity: ">Plan a workshop on WhatsApp</a>
+        </div>
+        <div class="ws-photos" id="ws-photos"></div>
+      </div>
+      <div class="ws-grid">
+        <div class="ws-card">
+          <h3>What you can learn</h3>
+          <ul class="ws-tags" id="ws-activities"></ul>
+          <p>And many more. Choose from the list, or ask for an activity to suit your group.</p>
+        </div>
+        <div class="ws-card">
+          <h3>Who it's for</h3>
+          <p>Ages 14 and up: students, ladies' groups, and anyone who wants to learn art and craft. No experience needed.</p>
+          <p>Neha has taught at schools, colleges, universities, institutes and NGOs, for the Railways, and for AWWA groups across the Indian Army.</p>
+          <details><summary>Army units and formations</summary><p id="ws-army"></p></details>
+        </div>
+        <div class="ws-card">
+          <h3>What it costs</h3>
+          <p><strong>In Jaipur:</strong> free, with no faculty charges.</p>
+          <p><strong>Outside Jaipur:</strong> the host arranges Neha's travel and stay.</p>
+          <p>Every workshop can be customised to your requirement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- GIFTING & CUSTOM ORDERS -->
   <section class="section gifting" id="gifting">
     <span id="custom" class="anchor-alias" aria-hidden="true"></span>
@@ -193,16 +234,26 @@
       <div class="contact-copy">
         <p class="eyebrow">Enquire</p>
         <h2>Found a piece you love?</h2>
-        <p>Every piece is made to order, so customisations are always welcome. Write to Neha about a piece you've seen here (quote its product number), a design of your own, or the colours you'd like. We ship across India and worldwide.</p>
+        <p>Every piece is made to order, so customisations are always welcome. Add the pieces you like to your list, tell Neha how many you need and any colours or changes you'd like, and send it as one enquiry. You can also ask for a design of your own. We ship across India and worldwide.</p>
         <p class="contact-callout">For any concerns, bulk orders or corporate orders, message <a href="#contact" data-wa="Hello Neha!" data-phone></a> on WhatsApp.</p>
         <ul class="contact-list" id="contact-list"></ul>
       </div>
       <form class="enquiry" id="enquiry-form" novalidate>
-        <label>Your name<input name="name" required autocomplete="name"></label>
-        <label>Piece or occasion<input name="piece" id="enquiry-piece" placeholder="e.g. PC-BX04, or Diwali gifting for 20"></label>
-        <label>Message<textarea name="message" rows="4" placeholder="Quantity, colours, delivery city…"></textarea></label>
+        <div class="elist">
+          <h3>Your enquiry list</h3>
+          <p class="elist-empty" id="elist-empty">Nothing here yet. <a href="#shop">Browse the shop</a> and tap “Add to enquiry”, or just describe what you'd like below.</p>
+          <ul id="elist"></ul>
+        </div>
+        <label>Your name<input name="name" required autocomplete="name" maxlength="80"></label>
+        <div class="two">
+          <label>WhatsApp number<input name="phone" type="tel" inputmode="tel" required autocomplete="tel" maxlength="20" placeholder="With country code if outside India"></label>
+          <label>Delivery city<input name="city" autocomplete="address-level2" maxlength="80"></label>
+        </div>
+        <label>Occasion (optional)<input name="occasion" id="enquiry-piece" maxlength="120" placeholder="e.g. Diwali gifting, wedding, workshop"></label>
+        <label>Message (optional)<textarea name="message" rows="3" maxlength="1000" placeholder="Your own design idea, colours, when you need it…"></textarea></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="enquiry-actions" id="enquiry-actions"></div>
-        <p class="form-note" id="form-note"></p>
+        <p class="form-note" id="form-note" role="status"></p>
       </form>
     </div>
   </section>
@@ -214,12 +265,13 @@
     <div>
       <p class="footer-brand">Purnima Creations</p>
       <p>Handmade-to-order homeware &amp; gifts by Neha Mathur · Jaipur, Rajasthan</p>
-      <p>Shipping across India &amp; worldwide · WhatsApp <a href="#contact" data-wa="Hello Neha!" data-phone></a></p>
+      <p>Shipping across India &amp; worldwide · WhatsApp <a href="#contact" data-wa="Hello Neha!" data-phone></a> · Instagram <a class="ig" href="https://www.instagram.com/893nain/" target="_blank" rel="noopener">@893nain</a></p>
     </div>
     <nav aria-label="Footer">
       <a href="#collections">Collections</a>
       <a href="#art-forms">Inspirations</a>
       <a href="#about">About</a>
+      <a href="#workshops">Workshops</a>
       <a href="#gifting">Gifting &amp; Custom</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -246,14 +298,17 @@
       <ul class="modal-perks"><li>🎨 Made to order: customisations welcome</li><li>🚚 Ships across India &amp; worldwide</li></ul>
       <p class="modal-note">Each piece is made by hand after you order, so colours and details can be adjusted to your taste. Price on request. Quote the product number when you order.</p>
       <div class="modal-actions">
-        <a class="btn" id="modal-enquire" href="#contact">Enquire about this piece</a>
+        <button class="btn" id="modal-add">Add to enquiry</button>
+        <a class="btn btn-ghost" id="modal-enquire" href="#contact">Ask on WhatsApp</a>
         <button class="btn btn-ghost" id="modal-more">More like this</button>
       </div>
     </div>
   </div>
 </dialog>
 
-<script src="data.js"></script>
-<script src="app.js"></script>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="data.js?v=20261222"></script>
+<script src="app.js?v=20261222"></script>
 </body>
 </html>

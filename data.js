@@ -4,8 +4,24 @@
 const CONTACT = {
   whatsapp: "919928410893", // country code + number, no +
   email: "",           // e.g. "hello@nehamathurhandicrafts.com"
-  instagram: "",       // e.g. "nehamathurhandicrafts"
+  instagram: "893nain",
+  enquiryUrl: "",      // web address of the script that saves enquiries to the private CSV; empty = WhatsApp only
   city: "Jaipur, Rajasthan"
+};
+
+const WORKSHOPS = {
+  activities: ["Decoupage art", "Blue pottery technique", "Batik technique", "Pachchikari (inlay work)", "Tie & dye", "Metal relief",
+    "Bottle art", "Gota patti & liquid embroidery", "Lippan art", "Best out of waste"],
+  army: ["343 Field Regiment", "61 Cavalry", "522 ASC Bn", "527 ASC Bn", "199 Med Regiment", "56 Artillery Brigade", "98 Med Regiment",
+    "5 Technical Training Regiment", "821 EME", "29 FAD", "283 Field Regiment (TopGun)", "Eastern Command, Kolkata", "98 Artillery Brigade", "15 Grenadiers"],
+  photos: [
+    { img: "w2", alt: "A large group of women standing around a table of handmade craft pieces at a workshop", cap: "A workshop group with handmade craft pieces" },
+    { img: "w1", alt: "Two women holding a memento in front of a display of decorated bottles and tie-dyed fabric", cap: "Bottle art and tie & dye on display" },
+    { img: "w4", alt: "A trophy being presented at a workshop venue", cap: "A trophy of appreciation" },
+    { img: "w5", alt: "A plaque engraved: Presented to Ms Neha Mathur", cap: "Presented to Ms Neha Mathur" },
+    { img: "w3", alt: "A memento being presented on stage in front of an audience", cap: "On stage at an Army venue" },
+    { img: "w6", alt: "A memento being presented outdoors beside a row of flags", cap: "Receiving a memento" }
+  ]
 };
 
 const CATEGORIES = [

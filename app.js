@@ -57,25 +57,30 @@
     document.querySelectorAll(".chip").forEach(b =>
       b.setAttribute("aria-pressed", String(state[b.dataset.type] === b.dataset.id)));
     const q = state.q.trim().toLowerCase();
-    const list = PRODUCTS.filter(p => (state.cat === "all" || p.cat === state.cat) && (state.art === "all" || p.art === state.art) &&
+    const shown = PRODUCTS.filter(p => (state.cat === "all" || p.cat === state.cat) && (state.art === "all" || p.art === state.art) &&
       (!q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q)));
     const bits = [];
     if (state.cat !== "all") bits.push(catById[state.cat].name);
     if (state.art !== "all") bits.push(inspired(artById[state.art]));
     if (q) bits.push(`"${state.q.trim()}"`);
-    $("#result-count").textContent = !list.length
+    $("#result-count").textContent = !shown.length
       ? "Nothing matches this search yet. Try another art form, or ask us to create it for you."
       : bits.length ? `Showing: ${bits.join(" · ")}` : "";
-    $("#product-grid").innerHTML = list.map((p, i) => {
+    $("#product-grid").innerHTML = shown.map((p, i) => {
       const a = artById[p.art];
-      return `<button class="product" data-i="${PRODUCTS.indexOf(p)}" style="--c:${ART_COLORS[p.art]};animation-delay:${Math.min(i, 12) * 35}ms">
+      return `<article class="product" style="--c:${ART_COLORS[p.art]};animation-delay:${Math.min(i, 12) * 35}ms">
+        <button class="p-open" data-i="${PRODUCTS.indexOf(p)}">
         <div class="p-img"><span class="p-code">${p.code}</span><img src="${img(p.img)}" alt="${p.name} (${p.code}), ${inspired(a)}" loading="lazy"></div>
         <div class="p-body"><span class="p-tag">${inspired(a)}</span><h3>${p.name}</h3><p>${p.desc}</p><span class="p-more">View details →</span></div>
-      </button>`;
+        </button>
+        <button class="p-add" data-code="${p.code}">+ Add to enquiry</button>
+      </article>`;
     }).join("");
+    paintAddButtons();
   }
   $("#product-grid").addEventListener("click", e => {
-    const b = e.target.closest(".product"); if (b) openModal(PRODUCTS[+b.dataset.i]);
+    const add = e.target.closest(".p-add"); if (add) { toggleItem(add.dataset.code); return; }
+    const b = e.target.closest(".p-open"); if (b) openModal(PRODUCTS[+b.dataset.i]);
   });
 
   /* ---- Art forms ---- */
@@ -115,6 +120,7 @@
     enq.href = wa || "#contact";
     enq.target = wa ? "_blank" : "";
     enq.rel = wa ? "noopener" : "";
+    paintAddButtons();
     modal.showModal();
   }
   $("#modal-close").addEventListener("click", () => modal.close());
@@ -122,7 +128,6 @@
   $("#modal-enquire").addEventListener("click", e => {
     if (CONTACT.whatsapp) return;
     e.preventDefault(); modal.close();
-    $("#enquiry-piece").value = `${current.code} · ${current.name}`;
     $("#contact").scrollIntoView({ behavior: "smooth" });
   });
   $("#modal-more").addEventListener("click", () => {
@@ -140,29 +145,114 @@
   const items = [];
   if (CONTACT.whatsapp) items.push(`<li><span class="ci">${icons.wa}</span><a href="${waLink("Hello Neha!")}" target="_blank" rel="noopener">WhatsApp ${PHONE}</a></li>`);
   if (CONTACT.email) items.push(`<li><span class="ci">${icons.mail}</span><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>`);
-  if (CONTACT.instagram) items.push(`<li><span class="ci">${icons.ig}</span><a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener">@${CONTACT.instagram}</a></li>`);
+  if (CONTACT.instagram) items.push(`<li><span class="ci">${icons.ig}</span><a href="https://www.instagram.com/${CONTACT.instagram}/" target="_blank" rel="noopener">@${CONTACT.instagram}</a></li>`);
   items.push(`<li><span class="ci">${icons.pin}</span><span>${CONTACT.city}</span></li>`);
   $("#contact-list").innerHTML = items.join("");
 
-  /* Enquiry form: the WhatsApp button is a real link, rebuilt as the visitor types */
-  const form = $("#enquiry-form");
-  const msg = () => {
-    const f = new FormData(form);
-    return `Hello Neha, this is ${f.get("name") || ""}.\nEnquiry: ${f.get("piece") || "-"}\n${f.get("message") || ""}`;
-  };
-  if (CONTACT.whatsapp) {
-    $("#enquiry-actions").innerHTML = `<a class="btn btn-wa" id="wa-send" target="_blank" rel="noopener">Send on WhatsApp</a>`;
-    const send = $("#wa-send");
-    const sync = () => { send.href = waLink(msg()); };
-    form.addEventListener("input", sync); sync();
-    send.addEventListener("click", e => {
-      if (!new FormData(form).get("name").trim()) { e.preventDefault(); $("#form-note").textContent = "Please add your name so Neha knows who's writing."; return; }
-      sync(); $("#form-note").textContent = `WhatsApp opens with your message. If it doesn't, message ${PHONE} directly.`;
-    });
-  } else {
-    $("#enquiry-actions").innerHTML = `<button type="submit" class="btn">Send enquiry</button>`;
+  /* ---- Enquiry list: pieces a visitor picks, kept on their own device ---- */
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const byCode = Object.fromEntries(PRODUCTS.map(p => [p.code, p]));
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("pc-enquiry") || "[]").filter(x => x && byCode[x.code]); } catch { list = []; }
+  const inList = code => list.some(x => x.code === code);
+  const save = () => { try { localStorage.setItem("pc-enquiry", JSON.stringify(list)); } catch { /* private browsing */ } };
+
+  function toggleItem(code) {
+    const adding = !inList(code);
+    if (adding) list.push({ code, qty: 1, note: "" }); else list = list.filter(x => x.code !== code);
+    listChanged();
+    toast(adding ? `Added ${byCode[code].name}. <a href="#contact">View your list</a>` : `Removed ${byCode[code].name}.`);
   }
-  form.addEventListener("submit", e => { e.preventDefault(); if (CONTACT.whatsapp) $("#wa-send").click(); });
+  function listChanged() { save(); renderList(); paintAddButtons(); syncForm(); }
+  function paintAddButtons() {
+    document.querySelectorAll(".p-add").forEach(b => {
+      const on = inList(b.dataset.code);
+      b.classList.toggle("on", on); b.textContent = on ? "✓ In your list" : "+ Add to enquiry";
+      b.setAttribute("aria-pressed", String(on));
+    });
+    if (current) $("#modal-add").textContent = inList(current.code) ? "✓ In your list" : "Add to enquiry";
+    $("#list-count").textContent = list.length; $("#list-count").hidden = !list.length;
+    $("#list-btn").setAttribute("aria-label", `Enquiry list, ${list.length} added`);
+  }
+  function renderList() {
+    $("#elist-empty").hidden = !!list.length;
+    $("#elist").innerHTML = list.map(x => {
+      const p = byCode[x.code];
+      return `<li data-code="${x.code}"><img src="${img(p.img)}" alt="">
+        <div><strong>${p.name}</strong><small>${p.code}</small>
+          <input class="e-note" value="${esc(x.note)}" maxlength="200" placeholder="Colours or changes (optional)" aria-label="Colours or changes for ${p.name}"></div>
+        <label class="e-qty">Qty<input type="number" min="1" max="9999" value="${x.qty}"></label>
+        <button type="button" class="e-remove" aria-label="Remove ${p.name}">×</button></li>`;
+    }).join("");
+  }
+  $("#elist").addEventListener("input", e => {
+    const x = list.find(i => i.code === e.target.closest("li").dataset.code); if (!x) return;
+    if (e.target.matches(".e-note")) x.note = e.target.value;
+    else x.qty = Math.min(9999, Math.max(1, parseInt(e.target.value, 10) || 1));
+    save(); syncForm();
+  });
+  $("#elist").addEventListener("click", e => { const b = e.target.closest(".e-remove"); if (b) toggleItem(b.closest("li").dataset.code); });
+  $("#modal-add").addEventListener("click", () => { toggleItem(current.code); modal.close(); });
+
+  let toastTimer;
+  function toast(html) {
+    const t = $("#toast"); t.innerHTML = html; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 4000);
+  }
+
+  /* ---- Sending. With CONTACT.enquiryUrl set, the enquiry is saved to the CSV; WhatsApp always works too. ---- */
+  const form = $("#enquiry-form"), note = $("#form-note"), actions = $("#enquiry-actions");
+  const canSave = !!CONTACT.enquiryUrl;
+  actions.innerHTML = (canSave ? `<button type="submit" class="btn" id="save-send">Send enquiry</button>` : "") +
+    `<a class="btn btn-wa" id="wa-send" target="_blank" rel="noopener">Send on WhatsApp</a>`;
+  if (canSave) note.textContent = "Your details are saved so Neha can reply to this enquiry.";
+  const wa = $("#wa-send");
+  const fields = () => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+  function message() {
+    const f = fields();
+    return [`Hello Neha, this is ${f.name || ""}.`,
+      list.length ? "I'd like to enquire about:\n" + list.map((x, i) => `${i + 1}. ${x.code} ${byCode[x.code].name} × ${x.qty}${x.note.trim() ? ` (${x.note.trim()})` : ""}`).join("\n") : "",
+      f.occasion && `Occasion: ${f.occasion}`, f.city && `Delivery city: ${f.city}`, f.phone && `My number: ${f.phone}`, f.message].filter(Boolean).join("\n");
+  }
+  function syncForm() { wa.href = waLink(message()); }
+  function problem(needPhone) {
+    const f = fields();
+    if (!f.name) return ["name", "Please add your name so Neha knows who's writing."];
+    if (needPhone && f.phone.replace(/\D/g, "").length < 8) return ["phone", "Please add your WhatsApp number so Neha can reply."];
+    if (!list.length && !f.message && !f.occasion) return ["message", "Add a piece to your list, or tell Neha what you'd like."];
+    return null;
+  }
+  function blocked(needPhone) {
+    const p = problem(needPhone); if (!p) return false;
+    note.textContent = p[1]; form.elements[p[0]].focus(); return true;
+  }
+  form.addEventListener("input", syncForm);
+  wa.addEventListener("click", e => {
+    if (blocked(false)) { e.preventDefault(); return; }
+    syncForm(); note.textContent = `WhatsApp opens with your enquiry written out. Press send there. If it doesn't open, message ${PHONE}.`;
+  });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!canSave) { wa.click(); return; }
+    if (blocked(true)) return;
+    const btn = $("#save-send"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch(CONTACT.enquiryUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...fields(), items: list.map(x => ({ ...x, name: byCode[x.code].name })) }) });
+      const out = await r.json();
+      if (!out.ok) throw new Error(out.error);
+      list = []; form.reset(); listChanged();
+      note.textContent = `Thank you! Your enquiry has been sent.${out.ref ? ` Your enquiry number is ${out.ref}.` : ""}`;
+    } catch {
+      note.textContent = "Sorry, that didn't go through. Your list is still here, so please tap “Send on WhatsApp” instead.";
+    }
+    btn.disabled = false; btn.textContent = "Send enquiry";
+  });
+
+  /* ---- Workshops ---- */
+  $("#ws-photos").innerHTML = WORKSHOPS.photos.map(p => `<figure><img src="images/workshops/${p.img}.jpg" alt="${p.alt}" loading="lazy"><figcaption>${p.cap}</figcaption></figure>`).join("");
+  $("#ws-activities").innerHTML = WORKSHOPS.activities.map(a => `<li>${a.replace("&", "&amp;")}</li>`).join("");
+  $("#ws-army").textContent = WORKSHOPS.army.join(" · ");
 
   /* ---- Custom orders, phone number spots ---- */
   document.querySelectorAll("[data-phone]").forEach(el => el.textContent = PHONE);
@@ -179,5 +269,5 @@
   });
   nav.addEventListener("click", e => { if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
 
-  renderProducts();
+  renderProducts(); renderList(); syncForm();
 })();
