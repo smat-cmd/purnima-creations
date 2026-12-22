@@ -436,3 +436,8 @@ p { margin: 0 0 1em; }
   .elist li { grid-template-columns: 52px 1fr 58px 30px; gap: .6rem; } .elist li img { width: 52px; height: 52px; }
 }
 @media (max-width: 430px) { .site-header .brand { gap: .5rem; } .site-header .brand-mark { height: 42px; } .site-header .brand-name { font-size: 1.02rem; } .site-header .brand-sub { font-size: .54rem; letter-spacing: .16em; } .list-btn { padding: .55rem .8rem; } }
+
+/* ---------- About intro ---------- */
+.about-copy > p.about-lead { font-size: 1.2rem; line-height: 1.55; color: var(--ink); }
+.about-link { color: var(--gulabi); font-weight: 600; white-space: nowrap; }
+.about-copy > .eyebrow, .contact-copy > .eyebrow { font-size: .78rem; color: var(--gulabi); }
